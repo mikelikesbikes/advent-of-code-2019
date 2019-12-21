@@ -1,11 +1,16 @@
 package main
 
 import (
-	"fmt"
 	"testing"
 )
 
-func TestRelativeBaseOffset(t *testing.T) {
+func Test(t *testing.T) {
+}
+
+func assertEqual(t *testing.T, actual, expected interface{}) {
+	if actual != expected {
+		t.Fatalf("expected %v, got %v", expected, actual)
+	}
 }
 
 func Equal(a, b []int) bool {

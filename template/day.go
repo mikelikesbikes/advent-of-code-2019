@@ -7,6 +7,5 @@ import (
 
 func main() {
 	lines := utils.ReadLines("input.txt")
-
-	fmt.Println("whatup")
+	fmt.Println(lines)
 }
