@@ -6,7 +6,8 @@ import (
 	"testing"
 )
 
-var input []string = strings.Split(`         A           
+var input = strings.Split(
+	`         A           
          A           
   #######.#########  
   #######.........#  

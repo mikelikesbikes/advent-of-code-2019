@@ -1,13 +1,16 @@
 package main
 
 import (
-	"../utils"
 	"fmt"
 	"image"
+
+	"github.com/mikelikesbikes/advent-of-code-2019/utils"
 )
 
+// P is a wrapper around image.Point
 type P image.Point
 
+// Maze is a wrapper of the maze structure
 type Maze struct {
 	Portals map[P]P
 	tiles   map[P]int
@@ -15,6 +18,7 @@ type Maze struct {
 	end     P
 }
 
+// ParseMaze returns a Maze struct pointer
 func ParseMaze(input []string, width int) *Maze {
 	labels := make(map[string][]P, 0)
 	maze := &Maze{tiles: make(map[P]int, 0), Portals: make(map[P]P, 0)}
@@ -97,6 +101,7 @@ func (m *Maze) adjacents(pos P) []P {
 	return adj
 }
 
+// ShortestPath returns a number of steps of the shortest path through the maze
 func (m *Maze) ShortestPath() int {
 	visited := make(map[P]int, len(m.tiles))
 	visited[m.start] = 0
@@ -121,12 +126,14 @@ func (m *Maze) ShortestPath() int {
 	return 0
 }
 
+// SearchNode beep
 type SearchNode struct {
 	p     P
 	level int
 	dist  int
 }
 
+// ShortestPathRecursive returns the number of steps of the shortest recursive path through the maze
 func (m *Maze) ShortestPathRecursive() int {
 	//	visited := make([]map[P]int, 1000)
 	//	for i, _ := range visited {

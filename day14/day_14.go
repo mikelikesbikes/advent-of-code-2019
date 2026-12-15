@@ -1,10 +1,11 @@
 package main
 
 import (
-	"../utils"
 	"fmt"
 	"math"
 	"strings"
+
+	"github.com/mikelikesbikes/advent-of-code-2019/utils"
 )
 
 type Chemical struct {

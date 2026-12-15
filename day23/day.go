@@ -72,8 +72,8 @@ func (n *Network) Start() {
 
 func main() {
 	lines := utils.ReadLines("input.txt")
-	network := NewNetwork(lines[0])
 
+	network := NewNetwork(lines[0])
 	network.Start()
 loop1:
 	for {
@@ -89,7 +89,6 @@ loop1:
 	}
 
 	network = NewNetwork(lines[0])
-
 	network.Start()
 	var prevNatY int
 	status := make(map[int]bool, 50)
